@@ -1,0 +1,29 @@
+project:
+  name: "Stock Market Price Analysis & Prediction"
+  version: "1.0.0"
+
+data:
+  tickers: ["AAPL", "MSFT", "TSLA", "JPM", "XOM"]
+  benchmark: "^GSPC"
+  start_date: "2019-01-01"
+  end_date: "2024-12-31"
+  raw_path: "data/raw/stocks_raw.parquet"
+  processed_path: "data/processed/stocks_clean.parquet"
+  benchmark_path: "data/raw/benchmark_raw.parquet"
+
+features:
+  rolling_windows: [5, 20, 50, 200]
+  lags: [1, 2, 3, 5, 10, 21]
+  target_horizon: 5
+
+models:
+  test_size: 0.125
+  val_size: 0.125
+  random_state: 42
+  scaler_path: "models/scaler.pkl"
+  rf_path: "models/rf_model.pkl"
+  xgb_path: "models/xgb_model.json"
+
+reporting:
+  figures_path: "outputs/figures"
+  reports_path: "outputs/reports"
